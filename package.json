@@ -1,0 +1,11 @@
+{
+  "name": "bazaar",
+  "version": "1.0.0",
+  "description": "Chat-enabled Online Shopping System — BCY-4A CN Project",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend":  "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "npm run dev:backend & npm run dev:frontend"
+  }
+}
