@@ -73,7 +73,8 @@ export function AuthProvider({ children }) {
     // Eagerly create the MongoDB user so upgradeToSeller() can run safely
     try {
       const token = await cred.user.getIdToken();
-      const res = await fetch("/api/auth/verify", {
+      const base = import.meta.env.VITE_API_URL || "";
+      const res = await fetch(`${base}/api/auth/verify`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
