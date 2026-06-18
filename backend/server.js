@@ -21,11 +21,30 @@ initFirebase();
 const app = express();
 const httpServer = http.createServer(app);
 
+// ── CORS Helper ───────────────────────────────────────────────────────────────
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(Boolean);
+const checkOrigin = (origin, callback) => {
+  // Allow requests with no origin (like mobile apps or curl)
+  if (!origin) return callback(null, true);
+  
+  const isAllowed = 
+    allowedOrigins.includes(origin) || 
+    origin.endsWith(".vercel.app") || 
+    origin.startsWith("http://localhost:");
+    
+  if (isAllowed) {
+    callback(null, true);
+  } else {
+    callback(new Error(`Origin ${origin} not allowed by CORS`));
+  }
+};
+
 // ── Socket.io ─────────────────────────────────────────────────────────────────
 const io = new Server(httpServer, {
   cors: {
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: checkOrigin,
     methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 chatHandler(io);
@@ -33,7 +52,7 @@ chatHandler(io);
 // ── Middleware ────────────────────────────────────────────────────────────────
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: checkOrigin,
     credentials: true,
   })
 );
